@@ -1,6 +1,6 @@
 import { Task } from './tasks.model';
 import { TasksService } from './tasks.service';
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Post } from '@nestjs/common';
 
 @Controller('tasks')
 export class TasksController {
@@ -10,4 +10,5 @@ export class TasksController {
   getAllTasks(): Task[] {
     return this.tasksService.getAllTasks();
   }
+
 }
