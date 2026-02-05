@@ -1,7 +1,7 @@
 import { CreateTaskDto } from './Dto/create-task.dto';
 import { Task } from './tasks.model';
 import { TasksService } from './tasks.service';
-import { Body, Controller, Get, Param, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Post } from '@nestjs/common';
 
 @Controller('tasks')
 export class TasksController {
@@ -20,5 +20,10 @@ export class TasksController {
   @Post()
   createTask(@Body() createTaskDto: CreateTaskDto): Task {
     return this.tasksService.createTask(createTaskDto);
+  }
+
+  @Delete('/:id')
+  removeTaskById(@Param('id') id: string): void {
+    return this.tasksService.removeTaskById(id);
   }
 }

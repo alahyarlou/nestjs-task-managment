@@ -31,4 +31,8 @@ export class TasksService {
 
     return task;
   }
+
+  removeTaskById(id: string): void {
+    this.tasks = this.tasks.filter((task) => task.id !== id);
+  }
 }
